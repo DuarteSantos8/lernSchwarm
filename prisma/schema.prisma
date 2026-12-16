@@ -1,0 +1,118 @@
+// LernSchwarm Datenmodell (siehe docs/SPEC.md Abschnitt 3)
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Rolle {
+  LERNENDE
+  LEHRPERSON
+}
+
+enum NotizStatus {
+  NEU
+  ERKANNT
+  ABGEGLICHEN
+  GESPEICHERT
+  FEHLER
+}
+
+enum EintragTyp {
+  RICHTIG
+  ERGAENZEN
+  FEHLT
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Rolle    @default(LERNENDE)
+  createdAt    DateTime @default(now())
+  notizen      Notiz[]
+}
+
+model Modul {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  titel     String
+  createdAt DateTime @default(now())
+  skripte   Skript[]
+  notizen   Notiz[]
+}
+
+model Skript {
+  id        String        @id @default(cuid())
+  modulId   String
+  modul     Modul         @relation(fields: [modulId], references: [id], onDelete: Cascade)
+  dateiname String
+  pdfPfad   String?
+  createdAt DateTime      @default(now())
+  seiten    SkriptSeite[]
+}
+
+model SkriptSeite {
+  id       String @id @default(cuid())
+  skriptId String
+  skript   Skript @relation(fields: [skriptId], references: [id], onDelete: Cascade)
+  seite    Int
+  text     String
+
+  @@index([skriptId, seite])
+}
+
+model Notiz {
+  id         String      @id @default(cuid())
+  userId     String
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  modulId    String
+  modul      Modul       @relation(fields: [modulId], references: [id], onDelete: Cascade)
+  fotoPfad   String
+  status     NotizStatus @default(NEU)
+  // Schritt, der gerade läuft (LESEN/ABGLEICH) oder null
+  laeuft     String?
+  fehlerText String?
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  saetze     Satz[]
+  abgleiche  Abgleich[]
+}
+
+model Satz {
+  id          String    @id @default(cuid())
+  notizId     String
+  notiz       Notiz     @relation(fields: [notizId], references: [id], onDelete: Cascade)
+  position    Int
+  textErkannt String
+  textAktuell String
+  eintraege   Eintrag[]
+}
+
+model Abgleich {
+  id        String    @id @default(cuid())
+  notizId   String
+  notiz     Notiz     @relation(fields: [notizId], references: [id], onDelete: Cascade)
+  skriptId  String?
+  createdAt DateTime  @default(now())
+  rohJson   String
+  eintraege Eintrag[]
+}
+
+model Eintrag {
+  id          String     @id @default(cuid())
+  abgleichId  String
+  abgleich    Abgleich   @relation(fields: [abgleichId], references: [id], onDelete: Cascade)
+  satzId      String?
+  satz        Satz?      @relation(fields: [satzId], references: [id], onDelete: SetNull)
+  typ         EintragTyp
+  titel       String
+  erklaerung  String
+  skriptSeite Int?
+  skriptZitat String?
+}

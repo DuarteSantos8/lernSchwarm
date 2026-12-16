@@ -1,0 +1,564 @@
+@import "tailwindcss";
+
+/* Farben, Schriften und Komponenten aus design/lernschwarm-prototyp-v3.html.
+   Grün = stimmt mit Skript, Gelb/Honig = ergänzen. Kein Rot für Inhalte. */
+:root {
+  --page: #e8e7e0;
+  --bg: #ffffff;
+  --surface: #f4f3ee;
+  --ink: #17181c;
+  --muted: #5a5d66;
+  --line: #e3e2da;
+  --honey: #f5b301;
+  --honey-soft: #fff1c7;
+  --honey-deep: #7a5300;
+  --trust: #1f4fb8;
+  --trust-soft: #eaf0ff;
+  --trust-deep: #1e3f8f;
+  --good: #17773f;
+  --good-soft: #e6f4ea;
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+p {
+  margin: 0;
+}
+
+/* App-Rahmen: auf dem Handy volle Breite, am Laptop eine zentrierte Spalte */
+.shell {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+}
+.app {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+.app.breit {
+  max-width: 760px;
+}
+@media (min-width: 640px) {
+  .shell {
+    padding: 32px 16px;
+  }
+  .app {
+    min-height: calc(100dvh - 64px);
+    border-radius: 28px;
+    box-shadow: 0 34px 70px -24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+.ico {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.ico-s {
+  width: 14px;
+  height: 14px;
+}
+.ico-m {
+  width: 16px;
+  height: 16px;
+}
+
+.pad {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 60px;
+  padding-top: 8px;
+}
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.meta {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 6px;
+  padding-bottom: 16px;
+}
+.foot {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--bg) 14px);
+  border-radius: 0 0 28px 28px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-radius: 16px;
+  font-weight: 800;
+  font-size: 16px;
+  background: var(--honey);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  filter: grayscale(0.6);
+  opacity: 0.6;
+  cursor: default;
+}
+.btn-ghost {
+  min-height: 46px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  font-weight: 700;
+  font-size: 15px;
+}
+.link {
+  border: 0;
+  background: none;
+  color: var(--trust-deep);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 6px 0;
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  text-decoration: none;
+}
+.x {
+  border: 0;
+  background: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  flex: none;
+}
+.x:hover {
+  background: var(--surface);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+.b-trust {
+  background: var(--trust-soft);
+  color: var(--trust-deep);
+}
+.b-honey {
+  background: var(--honey-soft);
+  color: var(--honey-deep);
+}
+.b-good {
+  background: var(--good-soft);
+  color: var(--good);
+}
+.b-muted {
+  background: var(--surface);
+  color: var(--muted);
+}
+.card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.card.soft {
+  background: var(--surface);
+  border-color: transparent;
+}
+a.card {
+  color: inherit;
+  text-decoration: none;
+}
+a.card:hover {
+  border-color: var(--ink);
+}
+.label {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+
+/* Notizzeilen und Vergleich */
+.line {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.line .ico {
+  margin-top: 2px;
+}
+.line.good {
+  background: var(--good-soft);
+  color: var(--good);
+}
+.line.miss {
+  background: var(--honey-soft);
+  color: var(--honey-deep);
+}
+.vs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.vs .card {
+  padding: 10px 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.vs .card.good {
+  border-color: var(--good);
+  color: var(--good);
+}
+.vs .card.add {
+  border-color: var(--honey);
+  color: var(--honey-deep);
+  background: var(--honey-soft);
+}
+.private {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--trust-soft);
+  color: var(--trust-deep);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.hintcard {
+  border: 1.5px solid var(--honey);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hintcard b {
+  font-size: 15px;
+  color: var(--honey-deep);
+}
+.hintcard p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Skript */
+.doc {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  background: #fff;
+  box-shadow: 0 2px 0 var(--line);
+  overflow-wrap: anywhere;
+}
+.doc h4 {
+  margin: 10px 0 4px;
+  font-family: var(--font-display);
+  font-size: 17px;
+}
+.doc h4:first-child {
+  margin-top: 0;
+}
+.doc p + p {
+  margin-top: 8px;
+}
+mark {
+  background: var(--honey-soft);
+  color: inherit;
+  padding: 1px 2px;
+  border-radius: 3px;
+  box-shadow: inset 0 -2px 0 var(--honey);
+}
+
+/* Eingabefelder */
+.field {
+  width: 100%;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 16px;
+  line-height: 1.45;
+  resize: vertical;
+  background: #fff;
+  field-sizing: content;
+  min-height: 48px;
+}
+.field:focus {
+  outline: 2.5px solid var(--trust);
+  outline-offset: 1px;
+}
+.field.add {
+  border-color: var(--honey);
+}
+.fieldlabel {
+  font-size: 13px;
+  font-weight: 700;
+}
+:focus-visible {
+  outline: 2.5px solid var(--trust);
+  outline-offset: 2px;
+}
+
+/* Hinweis bei Problemen (bewusst nicht rot) */
+.notice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border-left: 4px solid var(--ink);
+  font-size: 14px;
+}
+
+/* Fertig-Screen und Ladeanzeige */
+.done {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  padding: 24px 30px;
+}
+.big {
+  width: 84px;
+  height: 84px;
+  border-radius: 99px;
+  background: var(--good-soft);
+  color: var(--good);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.big .ico {
+  width: 42px;
+  height: 42px;
+  stroke-width: 2.6;
+}
+.waben {
+  display: flex;
+  gap: 6px;
+}
+.waben span {
+  width: 18px;
+  height: 20px;
+  background: var(--honey);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  animation: wabe 1.2s ease-in-out infinite;
+}
+.waben span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.waben span:nth-child(3) {
+  animation-delay: 0.4s;
+  background: var(--ink);
+}
+@keyframes wabe {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+/* Foto-Auswahl */
+.drop {
+  flex: 1;
+  min-height: 340px;
+  border-radius: 18px;
+  background: #111;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 28px;
+  cursor: pointer;
+}
+.drop::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 2px dashed rgba(255, 255, 255, 0.55);
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 1;
+}
+.drop img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.thumb {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+/* Bottom Sheet: Stelle im Skript */
+.sheet-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 24, 28, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 50;
+  animation: einblenden 0.18s ease-out;
+}
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 85dvh;
+  overflow-y: auto;
+  background: var(--bg);
+  border-radius: 22px 22px 0 0;
+  padding: 8px 20px max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: hoch 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sheet .griff {
+  width: 40px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--line);
+  align-self: center;
+  margin: 4px 0 2px;
+}
+@keyframes einblenden {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hoch {
+  from {
+    transform: translateY(40px);
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waben span,
+  .sheet,
+  .sheet-bg {
+    animation: none;
+  }
+  .waben span {
+    opacity: 1;
+  }
+  .btn {
+    transition: none;
+  }
+}
+
+.ico-big {
+  width: 44px;
+  height: 44px;
+  stroke-width: 1.6;
+  position: relative;
+  z-index: 2;
+}
