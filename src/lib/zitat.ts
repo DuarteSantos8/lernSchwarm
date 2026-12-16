@@ -15,6 +15,14 @@ function normalisiere(text: string): { s: string; pos: number[] } {
   let leer = true;
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
+    // Silbentrennung am Zeilenende («Entschei-\ndungspunkt») überspringen
+    if (ch === "-" && i > 0 && /\p{L}/u.test(text[i - 1])) {
+      const umbruch = text.slice(i).match(/^-[ \t]*\n\s*/);
+      if (umbruch) {
+        i += umbruch[0].length - 1;
+        continue;
+      }
+    }
     if (/\s/.test(ch) || ch === "#" || ch === "*") {
       if (!leer) {
         s += " ";
