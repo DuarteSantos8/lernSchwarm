@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Icon, Logo } from "@/components/icons";
 import { Screen } from "@/components/ui";
 import { prisma } from "@/lib/db";
+import { MOCK_AI } from "@/lib/env";
 import { datum, notizZiel, statusBadge } from "@/lib/format";
 import { brauchtUser } from "@/lib/session";
 import { abmelden } from "./login/actions";
@@ -38,6 +39,13 @@ export default async function Start() {
             Schreib nach der Lektion auf, was du dir gemerkt hast, und fotografier es.
           </p>
         </div>
+
+        {MOCK_AI && (
+          <div className="private">
+            <Icon name="i-info" />
+            Demo-Modus: Die KI ist aus, es kommen feste Beispiel-Antworten.
+          </div>
+        )}
 
         <span className="label" style={{ marginTop: 6 }}>
           Meine Module

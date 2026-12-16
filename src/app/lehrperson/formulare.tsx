@@ -10,7 +10,7 @@ export function ModulForm() {
   return (
     <form action={aktion} className="card" style={{ gap: 10 }}>
       <b>Neues Modul</b>
-      <div style={{ display: "grid", gridTemplateColumns: "110px 1fr", gap: 8 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 96px) minmax(0, 1fr)", gap: 8 }}>
         <input className="field" name="code" placeholder="M245" aria-label="Modul-Code" required maxLength={20} />
         <input
           className="field"
