@@ -17,6 +17,17 @@ Lernende schreiben nach der Lektion von Hand auf, was sie sich gemerkt haben, un
 
 Die Lehrperson legt Module an und lädt pro Modul das Skript als PDF hoch. Der Text wird pro Seite gespeichert.
 
+## Konten und Klassen
+
+- **Anmelden** mit E-Mail und Passwort, mit Google oder mit Apple. Google und Apple erscheinen nur, wenn ihre Zugangsdaten in der `.env` stehen (siehe `docs/HOSTING.md`).
+- **Einrichtung** nach dem ersten Login (`/willkommen`): Vorname, dann «Lernende» oder «Lehrperson».
+  - Lernende wählen ihre Klasse und geben den **Beitrittscode** der Lehrperson ein, oder «Später». Die Klasse lässt sich jederzeit im Profil wählen oder verlassen.
+  - Lehrpersonen brauchen einen **Einladungscode** (einmal gültig, 14 Tage) von einer Admin-Person. Mit dem Kürzel aus dem Stundenplan (z. B. `BEMA`) sehen sie gleich ihre Klassen.
+- **Klassen** kommen aus dem BBW-Stundenplan (PDF, eine Seite pro Klasse). Admins laden ihn unter «Lehrperson → Admin» hoch oder mit `npm run import:klassen -- stundenplan.pdf`. Jede Klasse bekommt einen Beitrittscode, die Module der Klasse werden aus dem Stundenplan zugeordnet. Ein zweiter Import ändert bestehende Codes nicht.
+- Lernende mit Klasse sehen die Module ihrer Klasse (mit Tag, Lehrperson und Zimmer). Ohne Klasse sehen sie alle Module, für die es ein Skript gibt.
+- **Profil** (`/konto`): Name, Klasse, Anmeldearten (Google/Apple verbinden oder trennen, Passwort setzen), Konto löschen (inkl. aller Notizen und Fotos).
+- Die Seed-Lehrperson `lehrperson@lernschwarm.local` ist Admin.
+
 ## Technik
 
 | Teil | Technologie |
@@ -104,6 +115,7 @@ Alles zum Homelab (Token, Tunnel, Backup) steht in [`docs/HOSTING.md`](docs/HOST
 | `npm run build` / `npm run lint` | Build und Lint |
 | `npx prisma migrate dev` | Datenbank-Migrationen |
 | `npm run db:seed` | Testbenutzer + Modul M245 |
+| `npm run import:klassen -- plan.pdf` | Klassen aus dem BBW-Stundenplan (Node 22) |
 | `npm run poc -- foto.jpg` | KI-PoC |
 
 ## Datenschutz

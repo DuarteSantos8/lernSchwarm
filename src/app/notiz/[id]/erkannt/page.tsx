@@ -77,7 +77,7 @@ export default async function Erkannt({ params }: PageProps<"/notiz/[id]/erkannt
       )}
       <SaetzeEditor
         notizId={notiz.id}
-        modulTitel={`${notiz.modul.code} ${notiz.modul.titel}`}
+        modulTitel={`${notiz.modul.code} ${notiz.modul.titel}`.trim()}
         saetze={notiz.saetze.map((s) => ({ key: s.id, text: s.textAktuell }))}
         startImBearbeiten={n === 0}
       />

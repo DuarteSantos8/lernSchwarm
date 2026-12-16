@@ -29,13 +29,73 @@ enum EintragTyp {
 }
 
 model User {
-  id           String   @id @default(cuid())
-  email        String   @unique
-  passwordHash String
-  name         String
-  role         Rolle    @default(LERNENDE)
-  createdAt    DateTime @default(now())
-  notizen      Notiz[]
+  id            String    @id @default(cuid())
+  email         String    @unique
+  // null = nur Anmeldung mit Google/Apple
+  passwordHash  String?
+  name          String
+  role          Rolle     @default(LERNENDE)
+  // Lehrpersonen-Kürzel aus dem Stundenplan, z. B. BEMA
+  kuerzel       String?
+  istAdmin      Boolean   @default(false)
+  // false = Einrichtung (/willkommen) noch nicht fertig
+  eingerichtet  Boolean   @default(false)
+  klasseId      String?
+  klasse        Klasse?   @relation(fields: [klasseId], references: [id], onDelete: SetNull)
+  createdAt     DateTime  @default(now())
+  notizen       Notiz[]
+  konten        Konto[]
+  einladungen   Einladung[] @relation("EinladungErstellt")
+}
+
+// Anmeldung über Google oder Apple, verknüpft mit einem User
+model Konto {
+  id         String   @id @default(cuid())
+  anbieter   String
+  anbieterId String
+  email      String?
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([anbieter, anbieterId])
+}
+
+// Klasse aus dem Stundenplan; Lernende treten mit dem Code bei
+model Klasse {
+  id                String        @id @default(cuid())
+  name              String        @unique
+  schule            String        @default("BBW")
+  klassenlehrperson String?
+  tage              String        @default("")
+  code              String        @unique
+  createdAt         DateTime      @default(now())
+  mitglieder        User[]
+  module            KlasseModul[]
+}
+
+model KlasseModul {
+  id         String  @id @default(cuid())
+  klasseId   String
+  klasse     Klasse  @relation(fields: [klasseId], references: [id], onDelete: Cascade)
+  modulId    String
+  modul      Modul   @relation(fields: [modulId], references: [id], onDelete: Cascade)
+  lehrperson String?
+  zimmer     String?
+
+  @@unique([klasseId, modulId])
+}
+
+// Einladungscode für neue Lehrpersonen (einmal gültig)
+model Einladung {
+  id             String    @id @default(cuid())
+  code           String    @unique
+  erstelltVonId  String
+  erstelltVon    User      @relation("EinladungErstellt", fields: [erstelltVonId], references: [id], onDelete: Cascade)
+  eingeloestVon  String?
+  eingeloestAm   DateTime?
+  ablauf         DateTime
+  createdAt      DateTime  @default(now())
 }
 
 model Modul {
@@ -45,6 +105,7 @@ model Modul {
   createdAt DateTime @default(now())
   skripte   Skript[]
   notizen   Notiz[]
+  klassen   KlasseModul[]
 }
 
 model Skript {

@@ -27,14 +27,14 @@ Ein Design Sprint dauert fünf Tage: Montag Map und Ziel, Dienstag Skizzen, Mitt
 export async function seed(prisma: PrismaClient, passwort: string) {
   const hash = await hashPasswort(passwort);
   const benutzer = [
-    { email: "lernende@lernschwarm.local", name: "Duarte", role: "LERNENDE" as const },
-    { email: "lehrperson@lernschwarm.local", name: "Lehrperson M245", role: "LEHRPERSON" as const },
+    { email: "lernende@lernschwarm.local", name: "Duarte", role: "LERNENDE" as const, istAdmin: false },
+    { email: "lehrperson@lernschwarm.local", name: "Lehrperson M245", role: "LEHRPERSON" as const, istAdmin: true },
   ];
   for (const b of benutzer) {
     await prisma.user.upsert({
       where: { email: b.email },
       update: {},
-      create: { ...b, passwordHash: hash },
+      create: { ...b, passwordHash: hash, eingerichtet: true },
     });
   }
 

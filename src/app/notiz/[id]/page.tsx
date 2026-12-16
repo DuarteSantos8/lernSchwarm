@@ -55,7 +55,7 @@ export default async function NotizAnsehen({ params, searchParams }: PageProps<"
       />
       <div className="pad body">
         <p className="meta">
-          {notiz.modul.titel} · {datumZeit(notiz.createdAt)}
+          {[notiz.modul.titel, datumZeit(notiz.createdAt)].filter(Boolean).join(" · ")}
         </p>
         {notiz.saetze.map((s) => (
           <div key={s.id} className="line">

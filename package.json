@@ -9,12 +9,14 @@
     "lint": "eslint",
     "db:seed": "tsx prisma/seed.ts",
     "poc": "tsx scripts/poc.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "import:klassen": "tsx scripts/import-klassen.ts"
   },
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "bcryptjs": "^3.0.3",
+    "jose": "^6.3.1",
     "next": "16.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",

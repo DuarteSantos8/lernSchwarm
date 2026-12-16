@@ -37,6 +37,8 @@ In `.env` eintragen:
 | `CLAUDE_CODE_OAUTH_TOKEN` | Token aus Schritt 2 |
 | `TUNNEL_TOKEN` | Token aus Schritt 4 |
 | `MOCK_AI` | `0` (mit `1` gibt es feste Beispiel-Antworten statt Claude) |
+| `APP_URL` | Adresse der App, z. B. `https://m245.duarte-santos.ch` (nötig für Google/Apple) |
+| `GOOGLE_*`, `APPLE_*` | optional, siehe «Anmelden mit Google und Apple» unten |
 
 `DATABASE_URL` und `DATA_DIR` setzt `docker-compose.yml` schon richtig (`/data`).
 
@@ -85,6 +87,30 @@ docker compose --profile tunnel up -d --build
 ```
 
 Neue Datenbank-Migrationen werden beim Start automatisch angewendet.
+
+## Anmelden mit Google und Apple
+
+Beides ist freiwillig. Fehlen die Werte in der `.env`, gibt es nur E-Mail und Passwort. Nach dem Eintragen: `docker compose up -d`.
+
+**Google** (kostenlos):
+
+1. <https://console.cloud.google.com> → neues Projekt → «APIs & Services» → «OAuth consent screen»: Typ «External», App-Name «LernSchwarm», eigene E-Mail. Im Testmodus können sich nur eingetragene Testnutzer anmelden. Für die Klasse «Publish app» wählen (für `openid email profile` ist keine Prüfung durch Google nötig).
+2. «Credentials» → «Create credentials» → «OAuth client ID» → «Web application».
+3. Authorized redirect URI: `https://<deine-adresse>/api/auth/google/callback`
+4. Client ID und Client Secret als `GOOGLE_CLIENT_ID` und `GOOGLE_CLIENT_SECRET` eintragen.
+
+**Apple** (braucht ein Apple-Developer-Konto):
+
+1. <https://developer.apple.com/account/resources> → «Identifiers» → App ID mit «Sign in with Apple» (falls noch keine da ist).
+2. «Identifiers» → «Services IDs» → neu, z. B. `ch.example.lernschwarm.web`. «Sign in with Apple» aktivieren → «Configure»: Primary App ID wählen, Domain `<deine-adresse>` (ohne https), Return URL `https://<deine-adresse>/api/auth/apple/callback`.
+3. «Keys» → neuer Key mit «Sign in with Apple», die `.p8`-Datei herunterladen (gibt es nur einmal).
+4. Eintragen: `APPLE_CLIENT_ID` = Services ID, `APPLE_TEAM_ID` = Team ID (oben rechts im Developer-Konto), `APPLE_KEY_ID` = Key ID, `APPLE_PRIVATE_KEY` = Inhalt der `.p8`-Datei in einer Zeile, Zeilenumbrüche als `\n`.
+
+Apple schickt die Rückleitung per POST von `appleid.apple.com`. Dafür ist das kurze Anmelde-Cookie `SameSite=None` und braucht HTTPS.
+
+## Klassen importieren
+
+Als Admin anmelden (`lehrperson@lernschwarm.local`) → «Admin» → «Klassen aus dem Stundenplan» → BBW-Stundenplan-PDF hochladen. Danach steht bei jeder Klasse der Beitrittscode, den die Lehrperson an die Klasse weitergibt.
 
 ## Plan B: auf dem Laptop
 
