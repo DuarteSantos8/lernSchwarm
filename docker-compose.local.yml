@@ -1,0 +1,9 @@
+# Plan B: lokal auf dem Laptop ohne Tunnel
+# docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
+# → http://localhost:3000
+services:
+  app:
+    ports:
+      - "3000:3000"
+    environment:
+      COOKIE_SECURE: "0"

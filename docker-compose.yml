@@ -1,0 +1,32 @@
+# LernSchwarm im Homelab: App + Cloudflare Tunnel
+# Start: docker compose up -d --build   (Tunnel braucht TUNNEL_TOKEN in .env)
+services:
+  app:
+    build: .
+    image: lernschwarm:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      DATABASE_URL: file:/data/lernschwarm.db
+    volumes:
+      - ./data:/data
+    expose:
+      - "3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 15s
+      start_period: 30s
+      retries: 3
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+    depends_on:
+      - app
+    # Im Cloudflare-Dashboard den Public Hostname auf http://app:3000 zeigen lassen
+    profiles: ["tunnel"]
