@@ -18,7 +18,7 @@ export default async function AbgleichSeite({ params }: PageProps<"/notiz/[id]/a
     return (
       <Screen>
         <Kopf titel="Notiz vs. Skript" schliessen="/" />
-        <Warten text={notiz.laeuft === "LESEN" ? "Notiz wird gelesen …" : "Wird mit dem Skript verglichen …"} />
+        <Warten text={notiz.laeuft === "LESEN" ? "Notiz wird gelesen …" : "Wird mit dem Skript verglichen …"} />
       </Screen>
     );
   }
@@ -34,7 +34,7 @@ export default async function AbgleichSeite({ params }: PageProps<"/notiz/[id]/a
         <div className="pad foot">
           {notiz.saetze.length > 0 && (
             <form action={nochmalsAbgleichen.bind(null, notiz.id)}>
-              <Senden wartend="Wird gestartet …">Nochmals abgleichen</Senden>
+              <Senden wartend="Wird gestartet …">Nochmals abgleichen</Senden>
             </form>
           )}
           <Link className="btn btn-ghost" href={`/notiz/${notiz.id}/erkannt`}>

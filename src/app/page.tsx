@@ -77,7 +77,7 @@ export default async function Start() {
                 </span>
               </span>
               <span className="meta" style={{ fontSize: 14, color: "var(--ink)" }}>
-                {n.saetze[0]?.textAktuell ?? "Foto wird gelesen …"}
+                {n.saetze[0]?.textAktuell ?? "Foto wird gelesen …"}
               </span>
             </Link>
           );

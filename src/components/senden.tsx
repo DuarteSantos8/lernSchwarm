@@ -18,7 +18,7 @@ export function Senden({
   const { pending } = useFormStatus();
   return (
     <button type="submit" className={className} disabled={pending} formAction={formAction} aria-busy={pending}>
-      {pending ? (wartend ?? "Einen Moment …") : children}
+      {pending ? (wartend ?? "Einen Moment …") : children}
     </button>
   );
 }

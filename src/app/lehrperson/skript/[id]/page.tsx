@@ -47,7 +47,7 @@ export default async function SkriptVorschau({ params, searchParams }: PageProps
           </section>
         ))}
         <form action={skriptLoeschen.bind(null, skript.id)} style={{ marginTop: 12 }}>
-          <Senden className="link" wartend="Wird gelöscht …">
+          <Senden className="link" wartend="Wird gelöscht …">
             <Icon name="i-trash" className="ico-m" />
             Skript löschen
           </Senden>

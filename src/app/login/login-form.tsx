@@ -26,7 +26,7 @@ export function LoginForm() {
       <input id="passwort" name="passwort" type="password" className="field" autoComplete="current-password" required />
       {zustand.fehler && <Hinweis>{zustand.fehler}</Hinweis>}
       <button className="btn" type="submit" disabled={laeuft} style={{ marginTop: 6 }}>
-        {laeuft ? "Einen Moment …" : "Anmelden"}
+        {laeuft ? "Einen Moment …" : "Anmelden"}
       </button>
     </form>
   );

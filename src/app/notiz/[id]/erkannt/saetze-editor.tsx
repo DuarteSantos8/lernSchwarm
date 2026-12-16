@@ -94,7 +94,7 @@ export function SaetzeEditor({
       </div>
       <div className="pad foot">
         <button className="btn" type="submit" disabled={laeuft || zeilen.every((z) => !z.text.trim())}>
-          {laeuft ? "Einen Moment …" : "Mit Skript abgleichen"}
+          {laeuft ? "Einen Moment …" : "Mit Skript abgleichen"}
         </button>
       </div>
     </form>

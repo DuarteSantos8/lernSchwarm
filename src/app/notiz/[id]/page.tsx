@@ -74,7 +74,7 @@ export default async function NotizAnsehen({ params, searchParams }: PageProps<"
           Bearbeiten und neu abgleichen
         </Link>
         <form action={notizLoeschen.bind(null, notiz.id)}>
-          <Senden className="link" wartend="Wird gelöscht …">
+          <Senden className="link" wartend="Wird gelöscht …">
             <Icon name="i-trash" className="ico-m" />
             Notiz löschen
           </Senden>

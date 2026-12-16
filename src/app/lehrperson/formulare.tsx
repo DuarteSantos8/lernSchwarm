@@ -24,7 +24,7 @@ export function ModulForm() {
       {zustand.fehler && <Hinweis>{zustand.fehler}</Hinweis>}
       {zustand.ok && <p style={{ color: "var(--good)", fontWeight: 700, fontSize: 14 }}>{zustand.ok}</p>}
       <button className="btn btn-ghost" type="submit" disabled={laeuft}>
-        {laeuft ? "Einen Moment …" : "Modul anlegen"}
+        {laeuft ? "Einen Moment …" : "Modul anlegen"}
       </button>
     </form>
   );
@@ -48,7 +48,7 @@ export function SkriptForm({ modulId }: { modulId: string }) {
       </label>
       {name && (
         <button className="btn" type="submit" disabled={laeuft}>
-          {laeuft ? "PDF wird gelesen …" : "Hochladen"}
+          {laeuft ? "PDF wird gelesen …" : "Hochladen"}
         </button>
       )}
       {zustand.fehler && <Hinweis>{zustand.fehler}</Hinweis>}

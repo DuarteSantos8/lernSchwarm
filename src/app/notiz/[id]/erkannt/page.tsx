@@ -19,7 +19,7 @@ export default async function Erkannt({ params }: PageProps<"/notiz/[id]/erkannt
     return (
       <Screen>
         <Kopf titel="Neue Notiz" schliessen="/" />
-        <Warten text="Notiz wird gelesen …" />
+        <Warten text="Notiz wird gelesen …" />
       </Screen>
     );
   }
@@ -27,7 +27,7 @@ export default async function Erkannt({ params }: PageProps<"/notiz/[id]/erkannt
     return (
       <Screen>
         <Kopf titel="Notiz vs. Skript" schliessen="/" />
-        <Warten text="Wird mit dem Skript verglichen …" />
+        <Warten text="Wird mit dem Skript verglichen …" />
       </Screen>
     );
   }
@@ -44,7 +44,7 @@ export default async function Erkannt({ params }: PageProps<"/notiz/[id]/erkannt
         </div>
         <div className="pad foot">
           <form action={nochmalsLesen.bind(null, notiz.id)}>
-            <Senden wartend="Wird gestartet …">Nochmals versuchen</Senden>
+            <Senden wartend="Wird gestartet …">Nochmals versuchen</Senden>
           </form>
           <Link className="btn btn-ghost" href={`/notiz/neu?modul=${notiz.modulId}`}>
             <Icon name="i-cam" />

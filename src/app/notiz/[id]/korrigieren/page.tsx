@@ -63,14 +63,14 @@ export default async function Korrigieren({ params }: PageProps<"/notiz/[id]/kor
                 name={`neu:${e.id}`}
                 className="field add"
                 rows={3}
-                placeholder="In eigenen Worten …"
+                placeholder="In eigenen Worten …"
               />
             </div>
           ))}
           <p className="meta">Leere Felder werden nicht gespeichert.</p>
         </div>
         <div className="pad foot">
-          <Senden wartend="Wird gespeichert …">Speichern</Senden>
+          <Senden wartend="Wird gespeichert …">Speichern</Senden>
         </div>
       </form>
     </Screen>

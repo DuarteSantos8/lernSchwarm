@@ -56,7 +56,7 @@ export function FotoForm({ modulId }: { modulId: string }) {
       <div className="pad foot">
         {vorschau ? (
           <button className="btn" type="submit" disabled={laeuft}>
-            {laeuft ? "Foto wird hochgeladen …" : "Foto verwenden"}
+            {laeuft ? "Foto wird hochgeladen …" : "Foto verwenden"}
           </button>
         ) : (
           <button className="btn" type="button" onClick={() => input.current?.click()}>
